@@ -1,0 +1,1652 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Netdirekt .TR Domain Bayi API Dökümantasyonu</title>
+    <!-- Meta -->
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="">
+    <meta name="author" content="">    
+    <link rel="shortcut icon" href="https://www.netdirekt.com.tr/images/smallicon.png">
+    <link href='https://fonts.googleapis.com/css?family=Open+Sans:300italic,400italic,600italic,700italic,800italic,400,300,600,700,800' rel='stylesheet' type='text/css'>
+    <!-- FontAwesome JS -->
+    <script defer src="https://use.fontawesome.com/releases/v5.8.2/js/all.js" integrity="sha384-DJ25uNYET2XCl5ZF++U8eNxPWqcKohUUBUpKGlNLMchM7q4Wjg2CUpjHLaL8yYPH" crossorigin="anonymous"></script>
+    <!-- Global CSS -->
+    <link rel="stylesheet" href="assets/plugins/bootstrap/css/bootstrap.min.css">   
+    <!-- Plugins CSS -->    
+    <link rel="stylesheet" href="assets/plugins/prism/prism.css">
+    <link rel="stylesheet" href="assets/plugins/elegant_font/css/style.css">
+    <!-- Theme CSS -->
+    <link id="theme-style" rel="stylesheet" href="assets/css/styles.css">
+</head> 
+
+<body class="body-blue">
+    <div class="page-wrapper">
+        <!-- ******Header****** -->
+        <header id="header" class="header">
+            <div class="container">
+                <!--<div class="branding">-->
+                    <h1 class="logo">
+                        <a href="index.html">
+                            <img height="32" src="https://www.netdirekt.com.tr/images/netdirektlogo3_1_260x64.webp">
+                        </a>
+                    </h1>
+                <!--</div>-->
+            </div><!--//container-->
+        </header><!--//header-->
+        <div class="doc-wrapper">
+            <div class="container">
+                <div id="doc-header" class="doc-header text-center">
+                    <h1 class="doc-title">.TR Domain Bayi API Dökümasyonu</h1>
+                    <div class="meta"><i class="far fa-clock"></i> Son Güncelleme: 17.09.2022</div>
+                </div><!--//doc-header-->
+                <div class="doc-body row">
+                    <div class="doc-content col-md-9 col-12 order-1">
+                        <div class="content-inner">
+                            <section id="baslarken" class="doc-section">
+                                <h2 class="section-title">Başlarken</h2>
+                                <div class="section-block">
+                                    <p>API kullanımı; size özel tanımlanan bir API anahtarı ile beraber, güvenliğiniz için sadece tanımlamış olduğunuz IP adresleri üzerinden gönderilen isteklere yanıt verilecek şekilde tasarlanmıştır. API anahtarınızı görebileceğiniz ve erişime izin verilen IP adreslerini ayarlamak için, bayi panelinizin üst menüsünde bir API Yönetimi sekmesi mevcuttur. Bu sekmeyi sadece <b>API Yönetimi</b> yetkisi tanımlamış olduğunuz kullanıcılar görebilmektedir. Bayi paneli/API ile alakalı sorun ve taleplerinizi iletmek için <b>Netdirekt e-destek sistemi</b> üzerinden bize ulaşabilirsiniz.</p>
+                                    <p>API'den cevaplar <b>JSON</b> formatında dönülmektedir.</p>
+                                </div>
+                            </section><!--//doc-section-->
+                            <section id="servisler" class="doc-section">
+                                <h2 class="section-title">Servisler</h2>
+                                <div id="domains" class="section-block">
+                                    <h3 class="block-title">domains</h3>
+                                    <p>Bu serviste sahip olduğunuz alan adlarınız ve alan adlarınızın süre bitiş tarihleri listelenecektir.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/domains</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domains</td>
+                                                <td>Alan adlarının listelendiği parametredir. Alan adlarının içindeki <b>status</b> değeri karşılıkları;<br>
+                                                <b>0:</b> <font color="orange">Onay Bekliyor</font>, <b>1:</b> <font color="green">Aktif</font>, <b>2:</b> <font color="gray">İptal Edildi</font>, <b>3:</b> <font color="red">Süresi Doldu</font>, <b>4:</b> <font color="blue">Dışarı Transfer</font>, <b>5:</b> <font color="brown">Teknik Kontrol</font>, <b>6:</b> <font color="red">İçe Transfer Bekleniyor</font>, <b>16:</b> <font color="red">Dışa Transfer Bekleniyor</font></td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="blue">Dışarı Transfer:</font> Başka bir kayıt operatörüne geçen alan adları bu <b>status</b> değerine (<b>4</b>) sahip olacaktır. <b>1 hafta</b> sonrada panelinizden silinecektir.</p>
+                                        <p><font color="brown">Teknik Kontrol:</font> Yapılan herhangi bir işlem sonrası ana kayıt operatörü kaynaklı bir problem tespit edilirse, işlemin eksiksiz olarak gerçekleştiğinden emin olunması adına sistemin otomatik olarak tanımladığı durumdur. Bu durumda alan adına hiçbir müdahalede bulunamazsınız. Sistemimiz her dakika bu durumda olan adlarını kontrol ederek, alan adınızı eski durumuna geri çevirecektir. Eğer uzun bir süre alan adınız bu durumda kaldıysa bize ulaşarak durumla alakalı bilgi alabilirsiniz.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DONT_HAVE_DOMAIN</td>
+                                                <td>Hesabınızda listelenecek hiç bir alan adı olmadığında alacağınız hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap</h6>
+                                        <pre><code class="language-css">{"status":"1","domains":[{"domain":"netdirekt.com.tr","status":"1","sure_bitis_tarihi":"01-01-2022"},{"domain":"teknoas.com.tr","status":"1","sure_bitis_tarihi":"01-01-2022"}]}</code></pre>
+                                    </div><!--//code-block-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap (JSON Decoded)</h6>
+                                        <pre><code class="language-markup">Array
+(
+    [status] => 1
+    [domains] => Array
+        (
+            [0] => Array
+                (
+                    [domain] => netdirekt.com.tr
+                    [status] => 1
+                    [sure_bitis_tarihi] => 01-01-2022
+                )
+
+            [1] => Array
+                (
+                    [domain] => teknoas.com.tr
+                    [status] => 1
+                    [sure_bitis_tarihi] => 01-01-2022
+                )
+        )
+)
+</code></pre>
+                                    </div><!--//code-block-->
+                                </div><!--//section-block-->
+                                <div id="get_status" class="section-block">
+                                    <h3 class="block-title">get_status</h3>
+                                    <p>Bu serviste alan adınızın durumu listelenecektir.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_status</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Durumunu öğrenmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain_status</td>
+                                                <td>Alan adınızın durumunun bulunduğu parametredir. Dönen değerlerin karşılıkları;<br>
+                                                    <b>0:</b> <font color="orange">Onay Bekliyor</font>, <b>1:</b> <font color="green">Aktif</font>, <b>2:</b> <font color="gray">İptal Edildi</font>, <b>3:</b> <font color="red">Süresi Doldu</font>, <b>4:</b> <font color="blue">Dışarı Transfer</font>, <b>5:</b> <font color="brown">Teknik Kontrol</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>app_status</td>
+                                                <td>Eğer alan adınız başvuru sürecindeyse yani <b>(domain_status=0)</b> ise bu kısımdan alan adınızın başvuru süreciyle alakalı durum bilgisi sağlanacaktır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>app_comment</td>
+                                                <td>Eğer alan adınız başvuru sürecindeyse yani <b>(domain_status=0)</b> ise bu kısımdan alan adınızın başvuru süreciyle alakalı ana kayıt operatörü nic.tr tarafından bir eksiklik veyahut yanlışlık farkettiklerinde bu durumu iletecekleri parametredir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>sure_bitis_tarihi</td>
+                                                <td>Alan adınızın süresinin bitiş tarihi</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="blue">Dışarı Transfer:</font> Başka bir kayıt operatörüne geçen alan adları bu <b>status</b> değerine (<b>4</b>) sahip olacaktır. <b>1 hafta</b> sonrada panelinizden silinecektir.</p>
+                                        <p><font color="brown">Teknik Kontrol:</font> Yapılan herhangi bir işlem sonrası ana kayıt operatörü kaynaklı bir problem tespit edilirse, işlemin eksiksiz olarak gerçekleştiğinden emin olunması adına sistemin otomatik olarak tanımladığı durumdur. Bu durumda alan adına hiçbir müdahalede bulunamazsınız. Sistemimiz her dakika bu durumda olan adlarını kontrol ederek, alan adınızı eski durumuna geri çevirecektir. Eğer uzun bir süre alan adınız bu durumda kaldıysa bize ulaşarak durumla alakalı bilgi alabilirsiniz.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="get_ns" class="section-block">
+                                    <h3 class="block-title">get_ns</h3>
+                                    <p>Bu serviste alan adınızın yönlendirildiği isim sunucuları listelenecektir.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_ns</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İsim sunucularını öğrenmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>nameservers</td>
+                                                <td>Nameserverlerin listelendiği parametredir. Nameserverlerin içindeki <b>nsType</b> değeri karşılıkları;<br>
+                                                    <b>child:</b> Kendi Alt İsim Sunucunuz, <b>other:</b> Başkasına Ait İsim Sunucusu</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><b>nsType:</b> Ana kayıt operatörü nic.tr'nin isim sunucusu servisi sadece 5 adet isim sunucusu tanımlamaya izin vermektedir. Buna örnek vermek gerekise;</p>
+                                        <p>Vereceğimiz örnekte alan adımızın <b>netdirekt.com.tr</b> olduğunu farz edelim;<br>
+                                            Normalde alan adı kayıt edici firmalar sınırsız sayıda alt isim sunucusu kaydetmeye olanak sağlamaktadır. (ns1.netdirekt.com.tr, ns2.netdirekt.com.tr, ns3.netdirekt.com.tr, ns4.netdirekt.com.tr vs. gibi)</p>
+                                        <p>Bilindiği üzerede kendi alt isim sunucularımızı kaydettiğimizde istediğimiz IP adreslerini vererek, kendi alt isim sunucularımızı başka alan adlarında isim sunucusu olarak kullanabilmekteyiz. Ancak ana kayıt operatörünün bu tarz bir alt isim sunucusu kaydetme servisi bulunmamaktadır. Sadece direkt olarak alan adının isim sunucularını güncellemeye yönelik bir yapısı bulunmaktadır. Eğer bir alt isim sunucusu kaydetmek istersek, kendi alan adımızdada o nameserveri kullanmaya zorlamakla beraber, eğer o alt isim sunucusunu kendi alan adımızda kullanmak istemezsek, o alt isim sunucusu kaydınında silindiği bir servis yapısı bulunmaktadır.</p>
+                                        <p>Kısaca anlatmak gerekirse, en basit .com alan adı kayıt edici firmalarda ns1.netdirekt.com için 91.191.170.177 IP adresine yönlenecek bir alt isim sunucusu kaydı girildiğinde, oluşturulan bu kaydı netdirekt.com için kullanma zorunluluğumuz bulunmamaktadır. Ancak ana kayıt operatörü tarafındaki bu servis eksikliğinden dolayı, .tr alan adları için bu durum geçerli değildir.</p>
+                                        <p><b>nsType</b> parametresini oluşturmamızdaki sebep ise, oluşturacağımız 2 adet alt isim sunucusu kaydı (örneğin, ns1.netdirekt.com.tr ve ns2.netdirekt.com.tr) bize tanımlanmış olan 5 hanelik isim sunucusu kısmında 2 adet isim sunucusu yeri kaplayacaktır. Bize ise kendi alan adımızı yönlendirmek için 3 isim sunucusu hakkı kalacaktır. Alan adı isim sunucusu güncelleme servisinde (<b>modify_ns</b>), eğer <b>nsType</b> değeri <b>child</b> olan bir isim sunucusunu güncellemeye çalışırsanız hata alacaksınız, çünkü o isim sunucusu alanında bir alt isim sunucusu kaydı bulunmaktadır. Oluşturmuş olduğunuz alt isim sunucusu kaydını silmek için <b>rm_child_ns</b> servisi kullanılması gerekmektedir.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap</h6>
+                                        <pre><code class="language-css">{"status":"1","nameservers":[{"nsIP":"91.191.170.177","nsName":"izm.netdirekt.com.tr","nsType":"child"},{"nsIP":"77.223.136.236","nsName":"ist.netdirekt.com.tr","nsType":"child"},{"nsIP":"77.223.145.254","nsName":"frk.netdirekt.com.tr","nsType":"child"},{"nsIP":"178.79.159.169","nsName":"ams.netdirekt.com.tr","nsType":"child"},{"nsIP":null,"nsName":null,"nsType":null}]}</code></pre>
+                                    </div><!--//code-block-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap (JSON Decoded)</h6>
+                                        <pre><code class="language-markup">Array
+(
+    [status] => 1
+    [nameservers] => Array
+        (
+            [0] => Array
+                (
+                    [nsIP] => 91.191.170.177
+                    [nsName] => izm.netdirekt.com.tr
+                    [nsType] => child
+                )
+
+            [1] => Array
+                (
+                    [nsIP] => 77.223.136.236
+                    [nsName] => ist.netdirekt.com.tr
+                    [nsType] => child
+                )
+
+            [2] => Array
+                (
+                    [nsIP] => 77.223.145.254
+                    [nsName] => frk.netdirekt.com.tr
+                    [nsType] => child
+                )
+
+            [3] => Array
+                (
+                    [nsIP] => 178.79.159.169
+                    [nsName] => ams.netdirekt.com.tr
+                    [nsType] => child
+                )
+
+            [4] => Array
+                (
+                    [nsIP] =>
+                    [nsName] => ns1.hostcini.com
+                    [nsType] => other
+                )
+
+        )
+
+)
+</code></pre>
+                                    </div><!--//code-block-->
+                                </div><!--//section-block-->
+                                <div id="modify_ns" class="section-block">
+                                    <h3 class="block-title">modify_ns</h3>
+                                    <p>Bu serviste alan adınızın isim sunucularını değiştirebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/modify_ns</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İsim sunucularını değiştirmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>nameservers <b>array()</b> <font color="red">(*)</font></td>
+                                                <td>Değiştirmek istediğiniz isim sunucuları</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <div class="code-block">
+                                        <h6>Örnek Gönderilen Parametre</h6>
+                                        <pre><code class="language-css">Array
+(
+    [api_key] => xxxxxxxxxxx
+    [domain] => netdirekt.com.tr
+    [nameservers] => Array
+        (
+            [ns1] =>
+            [ns2] => ns1.hostcini.com
+            [ns3] => ns2.hostcini.com
+            [ns4] => empty
+            [ns5] =>
+        )
+)</code></pre>
+                                        <p>Bir ns parametresine, örnekte olduğu gibi <b>empty</b> değeri gönderilirse o ns içerisinde yer alan isim sunucusu silinecektir. Eğer boş bir değer gönderilirse o ns parametrelerinde hiçbir değişiklik yapılmayacaktır.</p>
+                                        <p>Burada yer alan ns sıralaması <b>get_ns</b> servisindeki sıralamadır. Örneğin get_ns servisinde ilk başta dönen isim sunucusu <b>ns1</b>'dir.</p>
+                                    </div><!--//code-block-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ns</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi olan isim sunucusu dönülecektir. Örneğin; 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametreden size <b>MODIFY_NS_SUCCESS</b> yanıtı dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+
+                                            <tr>
+                                                <td>NAMESERVERS_NOT_SENT</td>
+                                                <td><b>nameservers</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NOT_ABLE_CHANGE_THIS_NS_BECAUSE_HAVE_CHILD_NS</td>
+                                                <td>Değiştirmek istediğiniz isim sunucusu alanında bir alt isim sunucusu kayıtlı olduğu için alınan hatadır. Öncelikle <b>rm_child_ns</b> servisiyle o alt isim sunucusu silinmesi gerekmektedir.</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>IF_NEED_SAVE_CHILD_NS_THEN_USE_REGISTER_CHILD_NS_SERVICE</td>
+                                                <td>İsim sunucusu alanında bir alt isim sunucusu gönderildiğinde alınan hatadır. Alt isim sunucusu kaydetmek istiyorsanız <b>add_child_ns</b> servisini kullanmalısınız. Alt isim sunucusu kaydettiğinizde zaten alan adınız isim sunucusu olarak onuda kullanmaya başlamaktadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_NS_ADDRESS</td>
+                                                <td>Göndermiş olduğunuz isim sunucusu uygun bir formata sahip olmadığında alınan hatadır. Olması gereken format <b>ns1.netdirekt.com.tr</b> şeklindedir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="get_contact" class="section-block">
+                                    <h3 class="block-title">get_contact</h3>
+                                    <p>Bu serviste alan adınızın kayıtlı olduğu iletişim bilgileri listelenecektir.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_contact</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgilerini öğrenmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>details</td>
+                                                <td>Alan adının iletişim bilgilerinin listelendiği parametredir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap</h6>
+                                        <pre><code class="language-css">{"status":"1","details":{"address1":"\u0130brahim G\u00f6k\u00e7en Bulvar\u0131 G\u00f6\u00e7ay Sitesi C Blok No:40","address2":"","citizenId":"","cityId":"45","countryId":"215","email":"semih@teknoas.com","fax":"90-236-2319098","name":"","nic_handle":"","organization":"TEKNOAS B\u0130L\u0130\u015e\u0130M TEKNOLOJ\u0130LER\u0130 B\u0130LG\u0130SAYAR B\u0130LG\u0130 \u0130\u015eLEM TELEKOM\u00dcN\u0130KASYON SANAY\u0130 VE T\u0130CARET L\u0130M\u0130TED \u015e\u0130RKET\u0130","ownerId":"184710","phone":"90-236-2319044-","taxNumber":"0510138904","taxOffice":"K.Kap\u0131","www":"http:\/\/www.teknoas.com","zipCode":"45020"}}</code></pre>
+                                    </div><!--//code-block-->
+                                    <div class="code-block">
+                                        <h6>Başarılı Örnek Cevap (JSON Decoded)</h6>
+                                        <pre><code class="language-markup">Array
+(
+    [status] => 1
+    [details] => Array
+        (
+            [address1] => İbrahim Gökçen Bulvarı Göçay Sitesi C Blok No:40
+            [address2] =>
+            [citizenId] =>
+            [cityId] => 45
+            [countryId] => 215
+            [email] => semih@teknoas.com
+            [fax] => 90-236-2319098
+            [name] =>
+            [nic_handle] =>
+            [organization] => TEKNOAS BİLİŞİM TEKNOLOJİLERİ BİLGİSAYAR BİLGİ İŞLEM TELEKOMÜNİKASYON SANAYİ VE TİCARET LİMİTED ŞİRKETİ
+            [ownerId] => 184710
+            [phone] => 90-236-2319044-
+            [taxNumber] => 0510138904
+            [taxOffice] => K.Kapı
+            [www] => http://www.teknoas.com
+            [zipCode] => 45020
+        )
+
+)
+</code></pre>
+                                    </div><!--//code-block-->
+                                </div><!--//section-block-->
+                                <div id="modify_contact" class="section-block">
+                                    <h3 class="block-title">modify_contact</h3>
+                                    <p>Bu serviste alan adınızın iletişim bilgilerini düzenleyebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/modify_contact</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgilerini düzenlemek istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>email <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgisinde listelenecek <b>e-posta</b> gönderilmelidir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>cityId <b>int</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgisinde listelenecek şehrin <b>ID</b> 'si gönderilmelidir. <b>get_cities</b> servisiyle şehir ID'lerini öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>countryId <b>int</b> <font color="red">(*)</font></td>
+                                                <td>letişim bilgisinde listelenecek ülkenin <b>ID</b> 'si gönderilmelidir. <b>get_countries</b> servisiyle ülke ID'lerini öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>address1 <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgisinde listelenecek <b>adres</b> gönderilmelidir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>phone <b>string</b> <font color="red">(*)</font></td>
+                                                <td>İletişim bilgisinde listelenecek <b>telefon numarası</b> gönderilmelidir.<br> Örnek gönderilmesi gereken format; <b>90-232-333-4455</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>fax <b>string</b></td>
+                                                <td>İletişim bilgisinde listelenecek <b>faks numarası</b> gönderilmelidir.<br> Örnek gönderilmesi gereken format; <b>90-232-333-4455</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>zipCode <b>string</b></td>
+                                                <td>Bİletişim bilgisinde listelenecek <b>posta kodu</b> gönderilmelidir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>www <b>string</b></td>
+                                                <td>İletişim bilgisinde listelenecek <b>alan adı yönetiminden sorumlu firmanın site adresi</b> gönderilmelidir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametreden size <b>MODIFY_CONTACT_SUCCESS</b> yanıtı dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ADDRESS1_NOT_SENT</td>
+                                                <td><b>address1</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ADDRESS1_COULD_MAX_50_CHARACTER</td>
+                                                <td><b>address1</b> parametresinde gönderilen adres maksimum 50 karakter sınırını aştığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CITYID_NOT_SENT</td>
+                                                <td><b>cityId</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>COUNTRYID_NOT_SENT</td>
+                                                <td><b>countryId</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>EMAIL_NOT_SENT</td>
+                                                <td><b>email</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_EMAİL</td>
+                                                <td><b>email</b> parametresinde gönderilen e-posta adresi hatalı olduğu için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>PHONE_NOT_SENT</td>
+                                                <td><b>phone</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_PHONE</td>
+                                                <td><b>phone</b> parametresinde gönderilen telefon numarası hatalı olduğu için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="add_child_ns" class="section-block">
+                                    <h3 class="block-title">add_child_ns</h3>
+                                    <p>Bu serviste alan adınıza alt isim sunucusu oluşturabilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/add_child_ns</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusu eklemek istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ns <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusunu kaydetmek istediğiniz NS alanı, bu alanda kullanabileceğiniz değerler; -1, 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>name <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusu</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ip <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Yönlendirilecek olan IP adresi</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                        <p><b>ns:</b> Bu alana örnek olarak "<b>1</b>" değerini gönderirseniz, kaydetmek istediğiniz alt isim sunucusunu ns1 alanına kaydedilecektir. Ancak ns1 alanı dolu ise bu işlem başarısız olacaktır, öncelikle ns1 alanının boş olduğuna <b>get_ns</b> servisiyle emin olmalısınız. Eğer bu alana "<b>-1</b>" değerini gönderirseniz, kaydetmek istediğiniz alt isim sunucusunu, 5 ns alanı arasında boş olan herhangi birine kaydedilecektir. Eğer 5 ns alanındada boş bir yer yoksa sistem size hata dönecektir.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>ns</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> ve gönderdiğiniz <b>ns</b> değeri <b>-1</b> ise bu parametreden hatanın sebebi olan isim sunucusu dönülecektir. Örneğin; 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametreden size <b>CHILD_NS_ADD_SUCCESS</b> yanıtı dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NOT_SELECTED</td>
+                                                <td><b>ns</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NOT_FOUND</td>
+                                                <td><b>ns</b> parametresinde gönderdiğiniz değer geçersiz olduğu için alınan hatadır. Gönderilebilecek değerler, -1, 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NAME_NOT_SENT</td>
+                                                <td><b>name</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_IP_NOT_SENT</td>
+                                                <td><b>ip</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_IP_ADDRESS</td>
+                                                <td><b>ip</b> parametresinde gönderilen IP adresi'nin geçersiz olmasından dolayı alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_NS_ADDRESS</td>
+                                                <td>Göndermiş olduğunuz alt isim sunucusu uygun bir formata sahip olmadığında alınan hatadır. Olması gereken format <b>ns1.alanadi.com.tr</b> şeklindedir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>CHILD_NS_ALREADY_ADDED</td>
+                                                <td>Göndermiş olduğunuz alt isim sunucusu ismi ve IP adresi zaten tanımlı olduğu için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="rm_child_ns" class="section-block">
+                                    <h3 class="block-title">rm_child_ns</h3>
+                                    <p>Bu serviste alan adınıza ait alt isim sunucusunu ns alanına göre silebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/rm_child_ns</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusunu silmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ns <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusunu silmek istediğiniz NS alanı, bu alanda kullanabileceğiniz değerler; 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametreden size <b>CHILD_NS_REMOVE_SUCCESS</b> yanıtı dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NOT_SELECTED</td>
+                                                <td><b>ns</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NOT_FOUND</td>
+                                                <td><b>ns</b> parametresinde gönderdiğiniz değer geçersiz olduğu için alınan hatadır. Gönderilebilecek değerler, -1, 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NS_NOT_SET</td>
+                                                <td><b>ns</b> parametresinden gönderdiğiniz NS alanında herhangi bir kayıt bulunmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NOT_HAVE_CHILD_NS</td>
+                                                <td><b>ns</b> parametresinden gönderdiğiniz NS alanındaki kayıt bir alt isim sunucusu kaydı olmadığı için alınan hatadır. <b>modify_ns</b> ile bu ns içerisindeki kaydı silebilirsiniz.</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="rm_child_ns_v2" class="section-block">
+                                    <h3 class="block-title">rm_child_ns_v2</h3>
+                                    <p>Bu serviste alan adınıza ait alt isim sunucusunu direkt olarak silebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/rm_child_ns_v2</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alt isim sunucusunu silmek istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>name <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Silmek istediğiniz alt isim sunucusu, Örneğin; ns1.netdirekt.com.tr</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ip <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Silmek istediğiniz alt isim sunucusuna birden fazla IP adresi tanımlı ise, silinecek IP adresini yazmalısınız. Eğer alt isim sunucusunda tanımlı tüm IP adreslerini silmek istiyorsanız, "<b>-1</b>" değerini göndermelisiniz.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametreden size <b>CHILD_NS_REMOVE_SUCCESS</b> yanıtı dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NAME_NOT_SENT</td>
+                                                <td><b>name</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NAME_NOT_FOUND</td>
+                                                <td><b>name</b> parametresinde gönderdiğiniz değer alt isim sunucusu kayıtlarınız arasında bulunmuyor ise alacağınız hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_IP_ADDRESS</td>
+                                                <td><b>ip</b> parametresinde gönderilen IP adresi'nin geçersiz olmasından dolayı alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="register_domain" class="section-block">
+                                    <h3 class="block-title">register_domain</h3>
+                                    <p>Bu serviste alan adı başvurusu yapabilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/register_domain</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Başvurmak istediğiniz alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>duration <b>int</b> <font color="red">(*)</font></td>
+                                                <td>Alan adının kaç yıl sipariş edileceği, maksimum 5 yıl sipariş edilebilir</td>
+                                            </tr>
+                                            <tr>
+                                                <td>type <b>int</b> <font color="red">(*)</font></td>
+                                                <td>Alan adına bireysel olarak başvuru yapılıyorsa <b>1</b>, kurumsal olarak başvuru yapılıyorsa <b>2</b> değeri gönderilmelidir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>name <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Eğer <b>bireysel</b> olarak başvuru yapılıyorsa, başvuru yapan kişinin <b>isim soyismi</b> gönderilmelidir. Kurumsal başvurularda bu değeri göndermenize gerek yoktur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>citizenId <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Eğer <b>bireysel</b> olarak başvuru yapılıyorsa, başvuru yapan kişinin <b>T.C. kimlik numarası</b> gönderilmelidir. TCKN 11 haneli olmalıdır.  Kurumsal başvurularda bu değeri göndermenize gerek yoktur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>organization <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Eğer <b>kurumsal</b> olarak başvuru yapılıyorsa, başvuru yapan firmanın/kuruluşun <b>ismi</b> gönderilmelidir. Bireysel başvurularda bu değeri göndermenize gerek yoktur. Firma ismi en az iki kelimden oluşmalı ve arada boşluk karakteri olmalıdır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>taxNumber <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Eğer <b>kurumsal</b> olarak başvuru yapılıyorsa, başvuru yapan kişinin <b>vergi numarası</b> gönderilmelidir. Vergi numarası 10 haneli olamlıdır. Bireysel başvurularda bu değeri göndermenize gerek yoktur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>taxOffice <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Eğer <b>kurumsal</b> olarak başvuru yapılıyorsa, başvuru yapan kişinin <b>vergi dairesi</b> gönderilmelidir. Bireysel başvurularda bu değeri göndermenize gerek yoktur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>email <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Başvuru yapan kişinin/firmanın <b>email adresi</b> gönderilmelidir. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>cityId <b>int</b> <font color="red">(*)</font></td>
+                                                <td>Başvuru yapan kişinin/firmanın bulunduğu şehrin <b>ID</b> 'si gönderilmelidir. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur. <b>get_cities</b> servisiyle şehir ID'lerini öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>countryId <b>int</b> <font color="red">(*)</font></td>
+                                                <td>Başvuru yapan kişinin/firmanın bulunduğu ülkenin <b>ID</b> 'si gönderilmelidir. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur. <b>get_countries</b> servisiyle ülke ID'lerini öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>address1 <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Başvuru yapan kişinin/firmanın <b>adresi</b> gönderilmelidir. 50 karakterden fazla kabul edilmediği için, 50 karakteri aşan adreslerde <b>address2</b> parametresinden devam edebilirsiniz. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>address2 <b>string</b></td>
+                                                <td>Başvuru yapan kişinin/firmanın eğer <b>address1</b> parametresinde gönderdiği değer 50 karakterden fazlaysa bu parametreye kalan <b>adresi</b> gönderebilir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>phone <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Başvuru yapan kişinin/firmanın <b>telefon numarası</b> gönderilmelidir. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur. Örnek gönderilmesi gereken format; <b>90-232-333-4455</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>fax <b>string</b></td>
+                                                <td>Başvuru yapan kişinin/firmanın <b>faks numarası</b> gönderilmelidir. Örnek gönderilmesi gereken format; <b>90-232-333-4455</b></td>
+                                            </tr>
+                                            <tr>
+                                                <td>zipCode <b>string</b></td>
+                                                <td>Başvuru yapan kişinin/firmanın <b>posta kodu</b> gönderilmelidir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur. Bireysel ve kurumsal başvuruların ikisindede gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAN_NOT_AVAILABLE</td>
+                                                <td>Bu alan adı adı daha önce kayıt edilmiş.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>WRONG_PHONE</td>
+                                                <td><b>phone</b>b>parametresi hatalı.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>PHONE_NOT_SENT</td>
+                                                <td><b>phone</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>ADDRESS1_COULD_MAX_50_CHARACTER</td>
+                                                <td><b>address1</b> parametresi en fazla 50 karakter olmalıdır.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>ADDRESS1_NOT_SENT</td>
+                                                <td><b>address1</b> boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>COUNTRYID_NOT_SENT</td>
+                                                <td><b>countryId</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>CITYID_NOT_SENT</td>
+                                                <td><b>cityId</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                            <tr>
+                                                <td>WRONG_EMAIL</td>
+                                                <td><b>email</b> parametresi hatalı.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>EMAIL_NOT_SENT</td>
+                                                <td><b>email</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>TAXOFFICE_NOT_SENT</td>
+                                                <td><b>taxOffice</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>TAXNUMBER_NOT_SENT_OR_WRONG</td>
+                                                <td><b>taxNumber </b> parametresi boş ya da hatalı gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>ORGANIZATION_NOT_SENT</td>
+                                                <td><b>organization</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_TYPE</td>
+                                                <td><b>type</b> parametresi hatalı gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DURATION_NOT_SENT</td>
+                                                <td><b>duration</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_DURATION</td>
+                                                <td>Gönderilen <b>duration</b> parametresindeki değer hatalı olduğu için alınan hatadır. Kullanabileceğiniz değerler; 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>INSUFFICIENT_BALANCE</td>
+                                                <td>Süre uzatma/yenileme işlemine bakiyeniz yeterli olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>TYPE_NOT_SENT</td>
+                                                <td><b>type</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>NEEDS_MANUAL_REGISTRATION_WITH_DOCUMENTS</td>
+                                                <td>Belge gerektiren bir alan adı olduğu için kayıt işlemi trabis paneli üzerinden <b>manual</b> yapılmalıdır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="renew_check" class="section-block">
+                                    <h3 class="block-title">renew_check</h3>
+                                    <p>Bu serviste süresini uzatacağınız alan adınızı maksimum kaç yıl uzatabileceğinizin verisi dönülmektedir.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/renew_check</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alan adınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>year</td>
+                                                <td>Alan adının maksimum yenilenebileceği yıl</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="renew_domain" class="section-block">
+                                    <h3 class="block-title">renew_domain</h3>
+                                    <p>Bu serviste alan adınızın süresini uzatabilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/renew_domain</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>domain <b>string</b> <font color="red">(*)</font></td>
+                                                <td>Alan adınız</td>
+                                            </tr>
+                                            <tr>
+                                                <td>duration <b>int</b> <font color="red">(*)</font></td>
+                                                <td>Alan adının kaç yıl yenileneceği, maksimum 5 yıl yenilenebilir</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                    <h6>Hata Karşılıkları</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Hata</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>DOMAIN_NOT_SENT</td>
+                                                <td><b>domain</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DURATION_NOT_SENT</td>
+                                                <td><b>duration</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>WRONG_DURATION</td>
+                                                <td>Gönderilen duration parametresindeki değer hatalı olduğu için alınan hatadır. Kullanabileceğiniz değerler; 1, 2, 3, 4, 5</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_NOT_FOUND</td>
+                                                <td>Gönderilen alan adı bayi panelinizde tanımlı olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>MAX_DURATION_EXCEEDED</td>
+                                                <td>Alan adı duration parametresinde gönderilen yıl değeri kadar uzatılamaz. <b>renew_check</b> servisiyle alan adınızın maksimum kaç yıl uzatılabileceğini öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>DOMAIN_STATUS_NOT_ACTIVE</td>
+                                                <td>Alan adı durumu <b>(status=1)</b> <font color="green">aktif</font> veya <b>(status=3)</b> <font color="orange">süresi doldu</font> değilse alınan hatadır. status değerini <b>domains</b> servisinden öğrenebilirsiniz.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>BALANCE_ERROR</td>
+                                                <td>Süre uzatma işlemine bakiyeniz yeterli olmadığı için alınan hatadır.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="get_cities" class="section-block">
+                                    <h3 class="block-title">get_cities</h3>
+                                    <p>Bu serviste alan adı başvurularında kullanmanız için gereken şehir ID'lerini öğrenebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_cities</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>cities</td>
+                                                <td>Şehir ID verileri bu parametreden dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="get_countries" class="section-block">
+                                    <h3 class="block-title">get_countries</h3>
+                                    <p>Bu serviste alan adı başvurularında kullanmanız için gereken ülke ID'lerini öğrenebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_countries</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>countries</td>
+                                                <td>Ülke ID verileri bu parametreden dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                                <div id="get_countries" class="section-block">
+                                    <h3 class="block-title">get_countries</h3>
+                                    <p>Bu serviste alan adı başvurularında kullanmanız için gereken ülke ID'lerini öğrenebilirsiniz.</p>
+                                    <div class="code-block">
+                                        <h6>Servis URL</h6>
+                                        <pre><code class="language-css">POST https://trabis.netdirekt.com.tr/api/get_countries</code></pre>
+                                    </div><!--//code-block-->
+                                    <h6>Gönderilecek Parametreler</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>api_key <b>string</b> <font color="red">(*)</font></td>
+                                                <td>API anahtarınız</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                        <p><font color="red">(*)</font> olarak işaretlenen parametrelerin gönderilmesi zorunludur.</p>
+                                    </div><!--//table-responsive-->
+                                    <h6>Cevap Parametreleri</h6>
+                                    <div class="table-responsive">
+                                        <table class="table table-striped">
+                                            <thead>
+                                            <tr>
+                                                <th>Parametre</th>
+                                                <th>Açıklama</th>
+                                            </tr>
+                                            </thead>
+                                            <tbody>
+                                            <tr>
+                                                <td>status</td>
+                                                <td>Başarılı: <font color="green">1</font> - Başarısız: <font color="red">0</font></td>
+                                            </tr>
+                                            <tr>
+                                                <td>msg</td>
+                                                <td>Eğer servis hata dönerse <b>(status=0 ise)</b> bu parametreden hatanın sebebi dönecektir. Hata yoksa bu parametre tarafınıza dönülmeyecektir.</td>
+                                            </tr>
+                                            <tr>
+                                                <td>countries</td>
+                                                <td>Ülke ID verileri bu parametreden dönülecektir.</td>
+                                            </tr>
+                                            </tbody>
+                                        </table>
+                                    </div><!--//table-responsive-->
+                                </div><!--//section-block-->
+                            </section><!--//doc-section-->
+                            <section id="genel_hata_mesajlari" class="doc-section">
+                                <h2 class="section-title">Genel Hata Mesajları</h2>
+                                <p></p>
+                                <h6>Hata Karşılıkları</h6>
+                                <div class="table-responsive">
+                                    <table class="table table-striped">
+                                        <thead>
+                                        <tr>
+                                            <th>Hata</th>
+                                            <th>Açıklama</th>
+                                        </tr>
+                                        </thead>
+                                        <tbody>
+                                        <tr>
+                                            <td>API_KEY_NOT_SENT</td>
+                                            <td><b>api_key</b> parametresi boş gönderildiği için alınan hatadır.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>API_KEY_NOT_FOUND</td>
+                                            <td>Gönderilen API anahtarı hatalı olduğu için alınan hatadır.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UNKNOWN_SERVICE</td>
+                                            <td>İstek yapılan servis geçersiz olduğu için alınan hatadır.</td>
+                                        </tr>
+                                        <tr>
+                                            <td>UNKNOWN_ERROR</td>
+                                            <td>Ana kayıt operatörü tarafı kaynaklı alınan hatalarda bu hata dönmektedir. Bu tarz bir hatayla karşılaşıyorsanız bizimle iletişime geçerek hatanın nedeni hakkında bilgi alabilirsiniz.</td>
+                                        </tr>
+                                        </tbody>
+                                    </table>
+                                </div><!--//table-responsive-->
+                            </section><!--//doc-section-->
+                        </div><!--//content-inner-->
+                    </div><!--//doc-content-->
+                    <div class="doc-sidebar col-md-3 col-12 order-0 d-none d-md-flex">
+                        <div id="doc-nav" class="doc-nav">
+	                        
+	                            <nav id="doc-menu" class="nav doc-menu flex-column sticky">
+	                                <a class="nav-link scrollto" href="#baslarken">Başlarken</a>
+	                                <a class="nav-link scrollto" href="#servisler">Servisler</a>
+                                    <nav class="doc-sub-menu nav flex-column">
+                                        <a class="nav-link scrollto" href="#domains">domains</a>
+                                        <a class="nav-link scrollto" href="#get_status">get_status</a>
+                                        <a class="nav-link scrollto" href="#get_ns">get_ns</a>
+                                        <a class="nav-link scrollto" href="#modify_ns">modify_ns</a>
+                                        <a class="nav-link scrollto" href="#get_contact">get_contact</a>
+                                        <a class="nav-link scrollto" href="#modify_contact">modify_contact</a>
+                                        <a class="nav-link scrollto" href="#add_child_ns">add_child_ns</a>
+                                        <a class="nav-link scrollto" href="#rm_child_ns">rm_child_ns</a>
+                                        <a class="nav-link scrollto" href="#rm_child_ns_v2">rm_child_ns_v2</a>
+                                        <a class="nav-link scrollto" href="#register_domain">register_domain</a>
+                                        <a class="nav-link scrollto" href="#upload_docs">upload_docs</a>
+                                        <a class="nav-link scrollto" href="#renew_check">renew_check</a>
+                                        <a class="nav-link scrollto" href="#renew_domain">renew_domain</a>
+                                        <a class="nav-link scrollto" href="#get_cities">get_cities</a>
+                                        <a class="nav-link scrollto" href="#get_countries">get_countries</a>
+                                    </nav><!--//nav-->
+                                    <a class="nav-link scrollto" href="#genel_hata_mesajlari">Genel Hata Mesajları</a>
+	                            </nav><!--//doc-menu-->
+	                        
+                        </div>
+                    </div><!--//doc-sidebar-->
+                </div><!--//doc-body-->              
+            </div><!--//container-->
+        </div><!--//doc-wrapper-->
+    </div><!--//page-wrapper-->
+    
+    <footer id="footer" class="footer text-center">
+        <div class="container">
+            <!--/* This template is released under the Creative Commons Attribution 3.0 License. Please keep the attribution link below when using for your own project. Thank you for your support. :) If you'd like to use the template without the attribution, you can buy the commercial license via our website: themes.3rdwavemedia.com */-->
+            <small class="copyright">Netdirekt A.Ş.</small>
+            
+        </div><!--//container-->
+    </footer><!--//footer-->
+    
+     
+    <!-- Main Javascript -->          
+    <script type="text/javascript" src="assets/plugins/jquery-3.3.1.min.js"></script>
+    <script type="text/javascript" src="assets/plugins/bootstrap/js/bootstrap.min.js"></script>
+    <script type="text/javascript" src="assets/plugins/prism/prism.js"></script>    
+    <script type="text/javascript" src="assets/plugins/jquery-scrollTo/jquery.scrollTo.min.js"></script>      
+    <script type="text/javascript" src="assets/plugins/stickyfill/dist/stickyfill.min.js"></script>                                                             
+    <script type="text/javascript" src="assets/js/main.js"></script>
+    
+</body>
+</html> 
+
